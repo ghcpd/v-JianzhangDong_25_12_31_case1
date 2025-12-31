@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "total_issues": 10,
+    "critical": 2,
+    "high": 4,
+    "medium": 3,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "Unused Files",
+      "file": "temp_debug.py",
+      "line_numbers": [1],
+      "description": "Temporary debug script left in the project root without any purpose",
+      "impact": "Clutters the project, increases maintenance burden, confuses developers about project structure",
+      "proposed_fix": "Remove the temp_debug.py file entirely"
+    },
+    {
+      "id": 2,
+      "category": "Cross-Platform Compatibility",
+      "file": "scripts/run.sh",
+      "line_numbers": [1, 2],
+      "description": "Bash script only works on Unix-like systems; Windows developers cannot use it",
+      "impact": "Creates inconsistent development experience across platforms; breaks Windows-based CI/CD pipelines",
+      "proposed_fix": "Remove run.sh and use unified Python entry point (run_local.py or scripts/__main__.py)"
+    },
+    {
+      "id": 3,
+      "category": "Dependency Management",
+      "file": "requirements.txt",
+      "line_numbers": [3],
+      "description": "numpy package has no version constraint specified; could cause unpredictable compatibility issues",
+      "impact": "Reproducibility issues; different environments may have incompatible numpy versions",
+      "proposed_fix": "Add version constraint for numpy (e.g., numpy>=1.20.0)"
+    },
+    {
+      "id": 4,
+      "category": "Dependency Management",
+      "file": "setup.py",
+      "line_numbers": [1, 8],
+      "description": "setup.py does not declare any dependencies listed in requirements.txt",
+      "impact": "Installation via 'pip install -e .' will not install required dependencies; inconsistent with requirements.txt",
+      "proposed_fix": "Add install_requires parameter to setup() with all dependencies from requirements.txt"
+    },
+    {
+      "id": 5,
+      "category": "Code Quality",
+      "file": "app/main.py",
+      "line_numbers": [1],
+      "description": "Unused import: 'sys' is imported but never used in the module",
+      "impact": "Clutters code, suggests incomplete refactoring, confuses readers about dependencies",
+      "proposed_fix": "Remove the unused 'import sys' line"
+    },
+    {
+      "id": 6,
+      "category": "Run/Build Scripts",
+      "file": "scripts/run_local.py",
+      "line_numbers": [3, 4],
+      "description": "Unnecessary sys.path manipulation; project should be installed properly or use relative imports",
+      "impact": "Makes code fragile and dependent on working directory; violates Python packaging best practices",
+      "proposed_fix": "Remove sys.path.append and use proper module imports after proper installation"
+    },
+    {
+      "id": 7,
+      "category": "Configuration",
+      "file": "config/config.py",
+      "line_numbers": [4],
+      "description": "Hard-coded relative path './data/sample.json' in settings.json may not be portable across different working directories",
+      "impact": "Configuration is fragile; application fails if run from different directories",
+      "proposed_fix": "Use absolute paths derived from config file location or environment variables for data paths"
+    },
+    {
+      "id": 8,
+      "category": "Project Structure",
+      "file": "scripts/run_local.py",
+      "line_numbers": [1, 8],
+      "description": "Duplicate entry point: both scripts/run_local.py and app/main.py serve the same purpose of running the application",
+      "impact": "Increases confusion about which entry point to use; makes maintenance harder with multiple similar files",
+      "proposed_fix": "Consolidate to single entry point; remove run_local.py and use python -m app or equivalent"
+    },
+    {
+      "id": 9,
+      "category": "Version Control Hygiene",
+      "file": ".gitignore",
+      "line_numbers": [],
+      "description": "Missing .gitignore file; no exclusion rules for Python artifacts (pycache, venv, etc.)",
+      "impact": "Unnecessary files (bytecode, virtual environments) may be committed, bloating repository and causing merge conflicts",
+      "proposed_fix": "Create .gitignore with standard Python exclusions"
+    },
+    {
+      "id": 10,
+      "category": "Module Structure",
+      "file": "app/__init__.py",
+      "line_numbers": [1],
+      "description": "Empty __init__.py file; should have docstring or module exports for clarity, or be removed if not needed",
+      "impact": "Unclear module intent; inconsistent with Python packaging conventions",
+      "proposed_fix": "Add module docstring to clarify purpose of app package or use proper module structure"
+    }
+  ]
+}

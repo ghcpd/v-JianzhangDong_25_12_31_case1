@@ -1,1 +1,0 @@
-print("Temporary debug script")
