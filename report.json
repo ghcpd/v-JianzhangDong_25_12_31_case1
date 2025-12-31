@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 2
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "Unused Files",
+      "file": "temp_debug.py",
+      "line_numbers": [],
+      "description": "Temporary debug file that is not referenced anywhere in the project and serves no purpose.",
+      "impact": "Clutters the project root and can confuse developers about active code.",
+      "proposed_fix": "Remove the file entirely."
+    },
+    {
+      "id": 2,
+      "category": "Dependency Management",
+      "file": "requirements.txt",
+      "line_numbers": [1, 2],
+      "description": "Dependencies are declared in both requirements.txt and setup.py, leading to inconsistency and potential maintenance issues.",
+      "impact": "High - Developers may update one file and forget the other, causing deployment issues.",
+      "proposed_fix": "Move all dependencies to setup.py's install_requires and remove requirements.txt."
+    },
+    {
+      "id": 3,
+      "category": "Build Scripts",
+      "file": "scripts/run.sh",
+      "line_numbers": [],
+      "description": "Shell script for running the application, which is not cross-platform and duplicates functionality of run_local.py.",
+      "impact": "Medium - Not usable on Windows without additional tools, and redundant with Python script.",
+      "proposed_fix": "Remove run.sh and keep only the cross-platform run_local.py."
+    },
+    {
+      "id": 4,
+      "category": "Configuration",
+      "file": "config/settings.json",
+      "line_numbers": [2],
+      "description": "Hard-coded path to a data file that assumes a 'data' directory exists, which is not present in the project structure.",
+      "impact": "High - Makes assumptions about project structure that may not hold, leading to runtime errors or confusion.",
+      "proposed_fix": "Change the path to a relative path from the project root or remove the hard-coding by making it configurable."
+    },
+    {
+      "id": 5,
+      "category": "Build Scripts",
+      "file": "scripts/run_local.py",
+      "line_numbers": [3, 4],
+      "description": "Uses sys.path.append(os.getcwd()) to add the current directory to Python path, which is a hacky way to handle imports.",
+      "impact": "Medium - Fragile and not best practice; better to use proper module structure.",
+      "proposed_fix": "Remove the sys.path manipulation and use 'python -m app.main' or adjust imports."
+    },
+    {
+      "id": 6,
+      "category": "Dependency Management",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "Inconsistent versioning: requests has >=2.0, numpy has no version constraint.",
+      "impact": "Low - May lead to compatibility issues if not managed properly.",
+      "proposed_fix": "Add version constraints to all dependencies for consistency."
+    },
+    {
+      "id": 7,
+      "category": "Project Metadata",
+      "file": "setup.py",
+      "line_numbers": [],
+      "description": "setup.py lacks basic metadata like author, description, and license.",
+      "impact": "Low - Makes the package less professional and harder to distribute.",
+      "proposed_fix": "Add basic metadata fields to setup.py."
+    }
+  ]
+}
