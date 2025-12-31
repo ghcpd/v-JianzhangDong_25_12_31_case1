@@ -1,7 +1,10 @@
-import os
-import sys
-
-sys.path.append(os.getcwd())
 from app.main import main
 
-main()
+
+def main_entry() -> None:
+    main()
+
+
+if __name__ == "__main__":
+    main_entry()
+

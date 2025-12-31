@@ -1,2 +1,4 @@
 #!/bin/bash
-python app/main.py
+# Run the project using module invocation for better portability
+python -m app.main
+
