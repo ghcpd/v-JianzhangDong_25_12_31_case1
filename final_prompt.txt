@@ -1,0 +1,76 @@
+You are an experienced software engineer with strong real-world engineering experience.
+Your task is to identify and address all Chore (non-functional engineering) issues present in the provided project.
+
+Chore issues refer to engineering maintenance tasks that do not change business logic or add new features, including but not limited to:
+   - Build or run scripts that are incomplete, inconsistent, or poorly designed
+   - Dependency declarations that are redundant, unnecessary, or poorly scoped (no security issues involved)
+   - Configuration files that are confusing, redundant, or contain hard-coded assumptions
+   - Unused files, scripts, or configuration artifacts that should be cleaned up
+   - Project structure, naming, or organization issues that negatively affect maintainability
+   - Other non-functional engineering hygiene problems.
+
+Your responsibilities include:
+1. Identify all Chore issues
+   - Identify all existing Chore issues in the project.
+   - Do not introduce or fix any business logic issues.
+   - Do not add new features or refactor functionality.
+   - All identified issues must strictly belong to chore / engineering maintenance scope.
+Save the identified issues in a structured JSON file named report.json using the following format:
+{
+  "summary": {
+    "total_issues": <integer>,
+    "critical": <integer>,
+    "high": <integer>,
+    "medium": <integer>,
+    "low": <integer>
+  },
+  "details": [
+    {
+      "id": <integer>,
+      "category": "<string>",
+      "file": "<string>",
+      "line_numbers": [<list of integers>],
+      "description": "<string>",
+      "impact": "<string>",
+      "proposed_fix": "<string>"
+    }
+  ]
+}
+Severity should be judged from an engineering maintainability perspective, not from correctness or security.
+
+2. Fix all identified Chore issues
+   - Apply fixes only related to Chore issues.
+   - Business logic, outputs, and functionality must remain unchanged.
+   - Fixes may include:
+   - Cleaning up unused files or scripts
+   - Simplifying or unifying run/build entry points
+   - Improving dependency declarations
+   - Improving configuration handling
+   - Improving project structure or naming for maintainability
+
+3. Implement a Python script named auto_test.py whose purpose is to automatically verify whether all identified Chore issues have been fully resolved.
+The verification logic should validate the final project state, not the content of report.json.
+The script must:
+   - Be executable on Windows, Linux, and macOS without relying on platform-specific shell scripts.
+   - Contain one or more explicit verification functions that check the resolution of Chore issues (e.g. project structure, dependency declarations, configuration hygiene, unused artifacts).
+   - Execute all verification checks and aggregate their results.
+   - Save all outputs to logs/test_run.log.
+The log file must include:
+   - A timestamp indicating when the verification was executed
+   - The result of each Chore verification check
+   - A final summary status line:
+     TEST PASSED if all Chore issues are verified as resolved
+     TEST FAILED if any Chore issue remains
+Additional requirements:
+   - The script must exit with:
+   	- Exit code 0 when all Chore issues are resolved
+   	- A non-zero exit code when any Chore issue fails verification
+   - Verification logic must focus strictly on engineering / maintenance concerns.
+   - The script must not test business logic correctness or functionality.
+   - The script should be readable and structured, making the intent of each Chore check clear.
+
+4. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose.
+   - Step-by-step instructions to set up the environment.
+   - How to use auto_test.py for automatic environment detection and testing.
+   - How to check logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED status.
