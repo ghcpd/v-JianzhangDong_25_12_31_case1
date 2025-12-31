@@ -1,2 +1,3 @@
-requests>=2.0
-numpy
+# No runtime dependencies — standard library only
+# Add runtime dependencies here if the project grows, then keep setup.py.install_requires in sync
+

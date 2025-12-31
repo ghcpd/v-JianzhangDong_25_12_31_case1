@@ -1,7 +1,11 @@
-import os
+from pathlib import Path
+import runpy
 import sys
 
-sys.path.append(os.getcwd())
-from app.main import main
+ROOT = Path(__file__).resolve().parents[1]
+# ensure repository root is on sys.path for local execution
+sys.path.insert(0, str(ROOT))
 
-main()
+if __name__ == "__main__":
+    # execute the package module (equivalent to `python -m app.main`)
+    runpy.run_module("app.main", run_name="__main__")

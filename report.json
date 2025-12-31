@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "total_issues": 9,
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 6
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "configuration",
+      "file": "config/settings.json",
+      "line_numbers": [2],
+      "description": "Configured data file './data/sample.json' was missing from the repository, causing import-time failures when loading configuration.",
+      "impact": "High — attempting to run the application raises a FileNotFoundError at import time (config is loaded at module import).",
+      "proposed_fix": "Add a representative sample data file at './data/sample.json' so default developer runs succeed; avoid changing business logic."
+    },
+    {
+      "id": 2,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [1, 2],
+      "description": "Runtime dependencies listed ('requests', 'numpy') are not used anywhere in the codebase.",
+      "impact": "Medium — misleading dependency list increases maintenance burden and may cause unnecessary installs.",
+      "proposed_fix": "Remove unused packages from requirements.txt and keep it in-sync with actual imports; reflect same in setup.py.install_requires."
+    },
+    {
+      "id": 3,
+      "category": "packaging",
+      "file": "setup.py",
+      "line_numbers": [1, 6],
+      "description": "setup.py lacked basic metadata and did not declare install_requires, leaving packaging ambiguous.",
+      "impact": "Low — makes packaging and dependency automation less reliable for contributors.",
+      "proposed_fix": "Add minimal package metadata and explicit install_requires (kept empty when there are no runtime deps)."
+    },
+    {
+      "id": 4,
+      "category": "scripts",
+      "file": "scripts/run.sh",
+      "line_numbers": [1, 2],
+      "description": "POSIX start script invoked a file path instead of running the package as a module; no Windows equivalent existed.",
+      "impact": "Low — reduces cross-platform developer experience and can break package-relative imports.",
+      "proposed_fix": "Invoke the application with 'python -m app.main' and provide a PowerShell launcher for Windows."
+    },
+    {
+      "id": 5,
+      "category": "scripts",
+      "file": "scripts/run_local.py",
+      "line_numbers": [1, 6],
+      "description": "Uses brittle sys.path.append(os.getcwd()) which can break local execution and tooling.",
+      "impact": "Low — fragile developer entrypoint complicates local runs and IDE integrations.",
+      "proposed_fix": "Resolve repository root via pathlib and run the module with runpy.run_module('app.main') to mirror 'python -m'."
+    },
+    {
+      "id": 6,
+      "category": "cleanup",
+      "file": "temp_debug.py",
+      "line_numbers": [1],
+      "description": "Leftover temporary debug script with no test coverage or purpose in repository.",
+      "impact": "Low — repository clutter; confuses contributors.",
+      "proposed_fix": "Archive the original content under 'scripts/' and mark the root file as DEPRECATED (or remove it)."
+    },
+    {
+      "id": 7,
+      "category": "repository-hygiene",
+      "file": ".gitignore",
+      "line_numbers": [],
+      "description": "Repository lacked a .gitignore and a logs/ folder for runtime artifacts.",
+      "impact": "Low — temporary and log files may be accidentally committed.",
+      "proposed_fix": "Add a .gitignore with common Python ignores and create a writable logs/ directory."
+    },
+    {
+      "id": 8,
+      "category": "verification",
+      "file": "(missing)",
+      "line_numbers": [],
+      "description": "No automated verification existed to assert that chore/hygiene issues remain fixed.",
+      "impact": "Medium — regressions can be easily reintroduced without detection.",
+      "proposed_fix": "Add an executable, cross-platform 'auto_test.py' that validates the repository hygiene checks and emits a machine-readable log."
+    },
+    {
+      "id": 9,
+      "category": "consistency",
+      "file": "setup.py, requirements.txt",
+      "line_numbers": [1, 1],
+      "description": "setup.py and requirements.txt were inconsistent (setup.py did not reflect declared requirements).",
+      "impact": "Low — causes confusion when installing or packaging the project.",
+      "proposed_fix": "Keep install_requires in setup.py and requirements.txt in sync; prefer a single source-of-truth for runtime deps."
+    }
+  ]
+}
