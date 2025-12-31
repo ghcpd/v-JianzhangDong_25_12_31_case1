@@ -1,4 +1,3 @@
-import sys
 from config.config import DATA_FILE
 from app.data_loader import load_data
 from app.statistics import calculate_average
