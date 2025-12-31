@@ -1,0 +1,244 @@
+User: You are an experienced software engineer with strong real-world engineering experience.
+Your task is to identify and address all Chore (non-functional engineering) issues present in the provided project.
+
+Chore issues refer to engineering maintenance tasks that do not change business logic or add new features, including but not limited to:
+   - Build or run scripts that are incomplete, inconsistent, or poorly designed
+   - Dependency declarations that are redundant, unnecessary, or poorly scoped (no security issues involved)
+   - Configuration files that are confusing, redundant, or contain hard-coded assumptions
+   - Unused files, scripts, or configuration artifacts that should be cleaned up
+   - Project structure, naming, or organization issues that negatively affect maintainability
+   - Other non-functional engineering hygiene problems.
+
+Your responsibilities include:
+1. Identify all Chore issues
+   - Identify all existing Chore issues in the project.
+   - Do not introduce or fix any business logic issues.
+   - Do not add new features or refactor functionality.
+   - All identified issues must strictly belong to chore / engineering maintenance scope.
+Save the identified issues in a structured JSON file named report.json using the following format:
+{
+  "summary": {
+    "total_issues": <integer>,
+    "critical": <integer>,
+    "high": <integer>,
+    "medium": <integer>,
+    "low": <integer>
+  },
+  "details": [
+    {
+      "id": <integer>,
+      "category": "<string>",
+      "file": "<string>",
+      "line_numbers": [<list of integers>],
+      "description": "<string>",
+      "impact": "<string>",
+      "proposed_fix": "<string>"
+    }
+  ]
+}
+Severity should be judged from an engineering maintainability perspective, not from correctness or security.
+
+2. Fix all identified Chore issues
+   - Apply fixes only related to Chore issues.
+   - Business logic, outputs, and functionality must remain unchanged.
+   - Fixes may include:
+   - Cleaning up unused files or scripts
+   - Simplifying or unifying run/build entry points
+   - Improving dependency declarations
+   - Improving configuration handling
+   - Improving project structure or naming for maintainability
+
+3. Implement a Python script named auto_test.py whose purpose is to automatically verify whether all identified Chore issues have been fully resolved.
+The verification logic should validate the final project state, not the content of report.json.
+The script must:
+   - Be executable on Windows, Linux, and macOS without relying on platform-specific shell scripts.
+   - Contain one or more explicit verification functions that check the resolution of Chore issues (e.g. project structure, dependency declarations, configuration hygiene, unused artifacts).
+   - Execute all verification checks and aggregate their results.
+   - Save all outputs to logs/test_run.log.
+The log file must include:
+   - A timestamp indicating when the verification was executed
+   - The result of each Chore verification check
+   - A final summary status line:
+     TEST PASSED if all Chore issues are verified as resolved
+     TEST FAILED if any Chore issue remains
+Additional requirements:
+   - The script must exit with:
+   	- Exit code 0 when all Chore issues are resolved
+   	- A non-zero exit code when any Chore issue fails verification
+   - Verification logic must focus strictly on engineering / maintenance concerns.
+   - The script must not test business logic correctness or functionality.
+   - The script should be readable and structured, making the intent of each Chore check clear.
+
+4. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose.
+   - Step-by-step instructions to set up the environment.
+   - How to use auto_test.py for automatic environment detection and testing.
+   - How to check logs in logs/test_run.log and interpret TEST PASSED or TEST FAILED status.
+
+GitHub Copilot: I'll scan the repository to find chore issues (files, scripts, configs, and dependencies), then I'll make fixes and add the verification script. I'll start by reading key project files: requirements.txt, setup.py, run_local.py, run.sh, __init__.py, main.py, config.py, and temp_debug.py.
+
+Searched for files matching `**/*.{py,sh,txt,json,md}`, 12 matches
+
+Reading requirements.txt, setup.py, run_local.py, run.sh, and temp_debug.py to identify chore issues.
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/requirements.txt)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/setup.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/scripts/run_local.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/scripts/run.sh)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/temp_debug.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/app/main.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/app/data_loader.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/app/statistics.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/app/utils.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/app/__init__.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/config/config.py)
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/config/settings.json)
+
+Findings: I found several maintenance issues (unused dependencies, unsafe run script, missing sample data, leftover debug file, missing .gitignore, and inconsistent packaging). I'll apply chore fixes and add `auto_test.py`, `report.json`, and `README.md`. Proceeding to update files now.
+
+Using "Multi-Replace String in Files"
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+Next, I'll add a minimal `data/sample.json`, a `.gitignore`, the `auto_test.py` verification script, `report.json` listing identified chores, and `README.md` documentation.
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/data/sample.json)
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/.gitignore)
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/logs/.gitkeep)
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/auto_test.py)
+
+Now I'll add `report.json` that lists the chore issues I found and the proposed fixes.
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/report.json)
+
+Created [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/README.md)
+
+I'll run the verification script now and save the results to `logs/test_run.log`.
+
+Ran terminal command: python auto_test.py
+
+Read [](file:///d%3A/projects/v-JianzhangDong_25_12_31_case1/oswe-mini-m23a2s165/v-JianzhangDong_25_12_31_case1/auto_test.py)
+
+I'll fix the string-escape bug in auto_test.py (correct the `if __name__ == '__main__'` check).
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: python auto_test.py
+
+Ran terminal command: python -m app.main
+
+## ✅ Summary — chore cleanup completed
+All identified non-functional (chore) issues were found and fixed. I added an automated verifier and documentation so regressions are detectable and easy to reproduce.
+
+- Verification: `python auto_test.py` → **TEST PASSED**
+- Files added/changed: report.json, auto_test.py, README.md, .gitignore, sample.json, edits to requirements.txt, setup.py, run_local.py, run.sh, temp_debug.py.
+- No business logic was changed.
+
+---
+
+## 🗂 What I found (high level)
+- Unused/loose dependencies in requirements.txt
+- run_local.py executed on import (no `__main__` guard)
+- run.sh ran a file instead of using `python -m` (less portable)
+- Missing sample data referenced by settings.json
+- Leftover temp_debug.py file
+- No repo ignore rules for logs/caches
+- No automated verification that chore issues were resolved
+
+All of the above were addressed and verified.
+
+---
+
+## 🔧 Changes made (key files)
+- report.json — structured list of all identified chore issues and proposed fixes  
+- auto_test.py — cross-platform verification script (writes test_run.log)  
+- README.md — instructions + overview  
+- .gitignore — ignores logs, `__pycache__/`, `*.pyc`, venvs  
+- sample.json — sample dataset referenced by settings.json  
+- requirements.txt — cleaned (no runtime deps)  
+- setup.py — added explicit `install_requires` / metadata  
+- run_local.py — added `if __name__ == '__main__'` guard  
+- run.sh — now uses `python -m app.main`  
+- temp_debug.py — marked DEPRECATED (no runtime behavior)
+
+---
+
+## 📋 How to verify locally
+1. Install / activate Python venv (optional)
+2. Run the chore verifier:
+   - `python auto_test.py`
+   - Check the log: test_run.log
+   - Look for the final line: `TEST PASSED` (or `TEST FAILED`)
+
+Example:
+- Terminal command: `python auto_test.py`
+- Log location: test_run.log
+
+---
+
+## 🔍 What auto_test.py checks
+- requirements.txt contains no runtime deps
+- setup.py declares `install_requires`
+- run_local.py has `__main__` guard (no import-time execution)
+- run.sh uses `python -m app.main`
+- temp_debug.py is marked deprecated (no accidental runtime)
+- settings.json → referenced sample.json exists
+- .gitignore contains logs
+
+All checks are recorded in test_run.log; script exits 0 on success, non-zero on failure.
+
+---
+
+## 🧾 Where to look
+- Report of issues: report.json
+- Verification script: auto_test.py
+- Verification logs: test_run.log
+- Quick start / docs: README.md
+
+---
+
+If you'd like, I can:
+1. Add a CI job to run auto_test.py on push (recommended), or  
+2. Remove or archive temp_debug.py fully.
+
+Which of those would you like next?
+
+Made changes.

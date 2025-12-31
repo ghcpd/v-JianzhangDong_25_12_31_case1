@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 0,
+    "high": 2,
+    "medium": 2,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [1, 2],
+      "description": "Contains unused runtime dependencies ('requests' and 'numpy').",
+      "impact": "Inflates install surface and can confuse contributors about real runtime requirements.",
+      "proposed_fix": "Remove unused entries from requirements.txt and document that there are no runtime dependencies."
+    },
+    {
+      "id": 2,
+      "category": "packaging",
+      "file": "setup.py",
+      "line_numbers": [1, 10],
+      "description": "setup.py lacks an explicit install_requires and minimal packaging metadata.",
+      "impact": "Package metadata is incomplete and may become unsynchronized with requirements.txt.",
+      "proposed_fix": "Add install_requires (kept empty) and basic metadata fields so packaging intent is explicit."
+    },
+    {
+      "id": 3,
+      "category": "scripts",
+      "file": "scripts/run_local.py",
+      "line_numbers": [1, 10],
+      "description": "Calls main() at import time (no __main__ guard) and modifies sys.path.",
+      "impact": "Importing the module has side effects; makes code harder to reuse and test.",
+      "proposed_fix": "Wrap the runtime invocation in `if __name__ == '__main__':` and keep any path changes local to execution."
+    },
+    {
+      "id": 4,
+      "category": "scripts",
+      "file": "scripts/run.sh",
+      "line_numbers": [1, 5],
+      "description": "Shell script runs a module file directly instead of using module execution (`python -m`).",
+      "impact": "Less portable invocation; can break when package structure changes.",
+      "proposed_fix": "Use `python -m app.main` for module-level execution."
+    },
+    {
+      "id": 5,
+      "category": "configuration",
+      "file": "config/settings.json",
+      "line_numbers": [1],
+      "description": "Configuration references a data file path that was missing from the repository.",
+      "impact": "Running the application may fail for new contributors because required sample data was absent.",
+      "proposed_fix": "Add a small `data/sample.json` used for examples and local development."
+    },
+    {
+      "id": 6,
+      "category": "housekeeping",
+      "file": "temp_debug.py",
+      "line_numbers": [1],
+      "description": "Leftover temporary debug file present in repository with runtime output.",
+      "impact": "Clutters repository and may be executed unintentionally.",
+      "proposed_fix": "Mark file as deprecated (or remove). Added a note to avoid accidental execution."
+    },
+    {
+      "id": 7,
+      "category": "repository hygiene",
+      "file": ".gitignore",
+      "line_numbers": [],
+      "description": "Repository lacked a .gitignore for logs, caches and virtualenvs.",
+      "impact": "Generated artifacts and IDE files can be committed accidentally.",
+      "proposed_fix": "Add .gitignore entries for logs/, __pycache__/, *.pyc, and common virtualenv folders."
+    }
+  ]
+}

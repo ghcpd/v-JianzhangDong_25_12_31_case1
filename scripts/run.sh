@@ -1,2 +1,3 @@
 #!/bin/bash
-python app/main.py
+# Run the package module (more portable than running file directly)
+python -m app.main
