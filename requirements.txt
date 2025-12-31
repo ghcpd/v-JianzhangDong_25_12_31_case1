@@ -1,2 +1,3 @@
-requests>=2.0
-numpy
+# No runtime dependencies required; project uses the Python standard library
+# Add runtime dependencies to this file if needed (one per line) for packaging tools
+

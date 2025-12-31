@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "total_issues": 10,
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 6
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "unused_file",
+      "file": "temp_debug.py",
+      "line_numbers": [1],
+      "description": "Temporary debug script left in the repository",
+      "impact": "Clutters repository and may confuse developers",
+      "proposed_fix": "Remove file `temp_debug.py` from the repository"
+    },
+    {
+      "id": 2,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [1,2],
+      "description": "`requirements.txt` lists packages (`requests`, `numpy`) that are not used by the project",
+      "impact": "Inflates dependency surface and causes unnecessary installs",
+      "proposed_fix": "Remove unused packages and keep `requirements.txt` limited to runtime dependencies"
+    },
+    {
+      "id": 3,
+      "category": "packaging",
+      "file": "setup.py",
+      "line_numbers": [1,10],
+      "description": "`setup.py` lacks `install_requires` and `python_requires` metadata",
+      "impact": "Poor packaging metadata makes installs and compatibility assumptions unclear",
+      "proposed_fix": "Read `install_requires` from `requirements.txt` and set `python_requires='>=3.9'`"
+    },
+    {
+      "id": 4,
+      "category": "script_inconsistency",
+      "file": "scripts/run_local.py",
+      "line_numbers": [1,5],
+      "description": "Script modifies `sys.path` and invokes `main()` on import rather than providing a `__main__` guard",
+      "impact": "Brittle import behavior and unexpected execution when imported",
+      "proposed_fix": "Remove `sys.path` manipulation and add an `if __name__ == '__main__'` guard"
+    },
+    {
+      "id": 5,
+      "category": "script_unix_only",
+      "file": "scripts/run.sh",
+      "line_numbers": [1,2],
+      "description": "Shell script runs `python app/main.py` directly, which is less portable",
+      "impact": "Not cross-platform friendly",
+      "proposed_fix": "Use module invocation (e.g., `python -m app.main`) for better portability"
+    },
+    {
+      "id": 6,
+      "category": "config_path",
+      "file": "config/settings.json",
+      "line_numbers": [1],
+      "description": "`data_file` uses a path that depends on the current working directory",
+      "impact": "Configuration may break when running the project from a different cwd",
+      "proposed_fix": "Resolve `data_file` relative to the config directory or normalize the path in `config/config.py`"
+    },
+    {
+      "id": 7,
+      "category": "missing_data",
+      "file": "data/sample.json",
+      "line_numbers": [],
+      "description": "No sample data file existed at the configured path",
+      "impact": "Config points to a non-existent file",
+      "proposed_fix": "Add a placeholder `data/sample.json` file"
+    },
+    {
+      "id": 8,
+      "category": "missing_readme",
+      "file": "README.md",
+      "line_numbers": [],
+      "description": "Repository lacked a README explaining project layout and how to run tests",
+      "impact": "Reduced clarity for contributors",
+      "proposed_fix": "Add a README describing generated files and usage" 
+    },
+    {
+      "id": 9,
+      "category": "missing_logs_dir",
+      "file": "logs/",
+      "line_numbers": [],
+      "description": "No logs directory existed to store test outputs",
+      "impact": "No standard location for test artifacts",
+      "proposed_fix": "Create a `logs/` directory and add to `.gitignore`"
+    },
+    {
+      "id": 10,
+      "category": "gitignore",
+      "file": ".gitignore",
+      "line_numbers": [],
+      "description": "Repository lacked a `.gitignore` to exclude caches and logs",
+      "impact": "Unwanted files may be checked into version control",
+      "proposed_fix": "Add a `.gitignore` to ignore logs, caches and build artifacts"
+    }
+  ]
+}
