@@ -1,2 +1,3 @@
-requests>=2.0
-numpy
+# Runtime requirements
+# This project has no required external runtime dependencies.
+# Development dependencies (if any) should be listed in a separate file (e.g. requirements-dev.txt).
